@@ -24,6 +24,30 @@
           "value": "若必要性成立，只需为每种部件大小指定一个复数，即可恢复全部共轭类和系数。取常值权重一时，Jucys–Murphy 乘积在每个次数均为单位元，因此可以直接考察 KP 方程对 Frobenius 特征像中系数的限制。"
         }
       },
+      "review": {
+        "boundary_cases": "In degree zero the unique empty partition contributes its scalar because its centralizer and monomial are one. Repeated parts contribute every occurrence, and output weight zero tests both pairs on the antidiagonal of one.",
+        "correspondence": {
+          "conclusion": "Given the two hypotheses, one complex scalar per positive part size must recover the coefficients of every partition by multiplying it once per occurrence of that size.",
+          "correspondence": "The target binds every partition coefficient, normalizes a∅, and applies the two shifted Frobenius inputs to the full formal time exponential. The antidiagonal identity comes from clearing z^(−m−n) in the two homogeneous input weights.",
+          "definitions": "Equations (1.8) and (2.15) give the centralizer factor zν and ch(Cν) = pν/zν. At H ≡ 1, the Young–Jucys–Murphy factors in (6.1) are identities, so the complex family is encoded directly over partitions.",
+          "hypotheses": "The target fixes H ≡ 1 and N = 1, assumes degree-zero constant coefficient one, and assumes vanishing of the formal KP residue in every output time weight.",
+          "reviewer": "site-review-27EaEY-NoOAWdyTYZWo9Zi1hfaCmBb8x8w-GLS401FU",
+          "scope": "The frozen target covers the necessity clause at one admissible parameter choice with normalization. A counterexample within this range suffices to refute necessity for the general construction. The classification, Toda and matrix-ensemble questions have their own source coordinates.",
+          "source_statement": "Printed page 29, §6 item 1 final sentence of Sushkov’s arXiv:2611.02795v1 asks whether KP tau functions obtained from (6.1) require multiplicative class-sum coefficients."
+        },
+        "dependencies": "The frozen Target imports Mathlib and encodes the specialized formulas directly. The mathematical link to the group algebra uses the paper’s (6.1) and (2.15), and the KP link uses the formal identity displayed in the manuscript. The proposed solution imports the separately pinned TrureTuring refutation.",
+        "domains": "Complex coefficients are indexed by all Nat.Partition n for n in ℕ. Both time families have independent polynomial variables of weight j for j ≥ 1, and the Frobenius series is completed by weight.",
+        "evidence": {
+          "audit_sha256": "42cfcdfac6005fd05fb2c6c6e38bc7a5bab5c432b96b4c896de8926cdbd8689e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c8cc06ed22f8e49798a5ee66da0e4b57aa135a76b6832c77f6d95639fea42a3"
+        },
+        "nonvacuity": "The constant series one satisfies the two antecedents. The fixed TrureTuring result supplies a normalized KP witness with image 1 + t₁ whose partition coefficients fail multiplicativity.",
+        "preparer": "site-publication-1ed55d5160b33c5b235ec04fcd8122a7ddbb4e81",
+        "reviewer": "site-review-27EaEY-NoOAWdyTYZWo9Zi1hfaCmBb8x8w-GLS401FU",
+        "source_sha256": "b87f069dcbd700e94c122f2c4f431b8430c2240097317fd4f27c377440302498",
+        "target_digest": "5e0f48996bca758af9800338aea1bf021518eacaf48b7e32e77cb19d3de441d9"
+      },
       "source": {
         "authors": [
           "Matvey Sushkov"
@@ -34,7 +58,7 @@
         "revision": "1ed55d5160b33c5b235ec04fcd8122a7ddbb4e81",
         "sha256": "b87f069dcbd700e94c122f2c4f431b8430c2240097317fd4f27c377440302498"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5e0f48996bca758af9800338aea1bf021518eacaf48b7e32e77cb19d3de441d9"
     }
   }
