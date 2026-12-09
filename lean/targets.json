@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-151531-6F6D-SushkovKPMultiplicativityNecessity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In Sushkov’s construction (6.1), fix the rational weight \\(H(x)\\equiv 1\\) and \\(N=1\\). For every integer partition \\(\\nu\\), including the empty partition, choose a complex coefficient \\(a_\\nu\\) of the class sum \\(C_\\nu\\) of permutations of cycle type \\(\\nu\\). At this choice of \\(H\\) and \\(N\\), the Frobenius image is the formal series\n\\[\n\\tau(t)=\\sum_{n\\ge 0}\\sum_{\\nu\\vdash n}\\frac{a_\\nu}{z_\\nu}\\,p_\\nu,\\qquad\np_\\nu=\\prod_{r\\in\\nu}p_r,\\qquad p_j=j t_j.\n\\]\nIf \\(\\tau(0)=1\\) and \\(\\tau\\) is a tau function of the Kadomtsev–Petviashvili (KP) hierarchy, must there exist a single family \\((b_j)_{j\\ge 1}\\) of complex numbers such that\n\\[\na_\\nu=\\prod_{r\\in\\nu} b_r\n\\qquad\\text{for every integer partition }\\nu?\n\\]",
+          "title": "Is multiplicativity necessary for a KP tau function at H ≡ 1, N = 1? (Sushkov, §6, item 1)",
+          "value": "A necessity result would recover all the class-sum coefficients from one scalar per part size. The unit weight case isolates the restriction imposed by the KP equations on the Frobenius image, since the Jucys–Murphy product is the identity in each degree."
+        },
+        "zh": {
+          "statement": "在 Sushkov 的构造 (6.1) 中，固定有理权重 \\(H(x)\\equiv 1\\) 及参数 \\(N=1\\)。对每个整数分拆 \\(\\nu\\)（包括空分拆），任取复数 \\(a_\\nu\\) 作为共轭类和 \\(C_\\nu\\) 的系数，其中 \\(C_\\nu\\) 是循环型为 \\(\\nu\\) 的所有置换之和。在上述参数下，Frobenius 特征像为形式级数\n\\[\n\\tau(t)=\\sum_{n\\ge 0}\\sum_{\\nu\\vdash n}\\frac{a_\\nu}{z_\\nu}\\,p_\\nu,\\qquad\np_\\nu=\\prod_{r\\in\\nu}p_r,\\qquad p_j=j t_j.\n\\]\n假设 \\(\\tau(0)=1\\)，且 \\(\\tau\\) 是 Kadomtsev–Petviashvili（KP）层级的 \\(\\tau\\) 函数。是否必然存在同一族复数 \\((b_j)_{j\\ge 1}\\)，使得\n\\[\na_\\nu=\\prod_{r\\in\\nu} b_r\n\\qquad\\text{对每个整数分拆 }\\nu\\text{成立}？\n\\]",
+          "title": "在 H ≡ 1、N = 1 时，KP τ 函数是否要求系数具有乘法性？（Sushkov，第 6 节第 1 项）",
+          "value": "若必要性成立，只需为每种部件大小指定一个复数，即可恢复全部共轭类和系数。取常值权重一时，Jucys–Murphy 乘积在每个次数均为单位元，因此可以直接考察 KP 方程对 Frobenius 特征像中系数的限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matvey Sushkov"
+        ],
+        "locator": "arXiv:2611.02795v1, §6, item 1, necessity clause, printed p. 29. The construction is equation (6.1), p. 28, and its Frobenius map is equation (2.15), p. 12.",
+        "path": "README.md",
+        "prior_credit": "Sushkov derives the hypergeometric 2D Toda tau function for multiplicative coefficients in §6, equations (6.1)–(6.4), and asks about necessity in item 1. The TrureTuring contributors refute necessity in the normalized H ≡ 1, N = 1 case in SushkovKPMultiplicativityRefutation.result, using the Frobenius image 1 + t₁. This case suffices to refute the general necessity implication.",
+        "revision": "5fcfca75bd75f32497c90299f36d3d905b420d4a",
+        "sha256": "3dce1b35b53bd597b52b4c95469712f42b44c8849341ca4c5725647c9a713685"
+      },
+      "state": "preparing",
+      "target_digest": "5e0f48996bca758af9800338aea1bf021518eacaf48b7e32e77cb19d3de441d9"
+    }
+  }
 }
