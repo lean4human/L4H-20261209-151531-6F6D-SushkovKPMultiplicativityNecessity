@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index n starts at zero. In degree zero the Young–Jucys–Murphy product is empty and equals the identity, and the unique empty partition has its own scalar.",
+      "clause": "specialization-and-coefficients",
+      "conclusion": "This coefficient family is the input to the necessity implication tested for the Frobenius image of the specialized central element.",
+      "definitions": "In (6.1), the product of H evaluated at the Young–Jucys–Murphy elements is the group-algebra identity when H is the constant one. The unscaled Cν coordinates are then precisely the inputs aν.",
+      "dependencies": "Equation (6.1) on printed page 28 and the class-sum basis in §2.1 identify the algebraic input. Lean represents its specialized coordinates by Nat.Partition and ℂ from Mathlib.",
+      "hypotheses": "The frozen specialization chooses the rational function H(x) ≡ 1 and N = 1, so all its evaluations are defined. Normalization and KP constrain a in the target implication.",
+      "nonvacuity": "The unit rational weight is admissible and the family that assigns one to the empty partition and zero in positive weights gives the constant normalized KP series.",
+      "quantifiers": "The family a is arbitrary and simultaneously assigns a complex scalar to every partition of each n in ℕ. The parameters H and N are fixed before this universal quantifier.",
+      "scope_and_credit": "Sushkov poses the question for the construction in §6. The frozen registration adopts the normalized specialization used in the pinned TrureTuring refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty partition the exponent function has empty support, so the product is one and the monomial is constant one. Repeated parts contribute their full multiplicity.",
+      "clause": "partition-monomial-and-centralizer",
+      "conclusion": "The definitions recover the centralizer factor in (1.8) and the power-sum monomial pν in the frozen Frobenius formula.",
+      "definitions": "Mapping the positive parts through Nat.pred stores the multiplicity of j at index j − 1. The monomial uses these exponents, and the product of (i + 1)^m times m! gives zν.",
+      "dependencies": "The centralizer formula is (1.8) on printed page 3. Mathlib provides the multiset, finitely supported exponent function and multivariate polynomial structures.",
+      "hypotheses": "Nat.Partition has positive parts summing to its degree. This makes the predecessor index a faithful encoding of the one-based part sizes and ensures each centralizer factor is positive.",
+      "nonvacuity": "All centralizer factors remain positive after taking their finite product. Their images in ℂ are nonzero, so every displayed division in the Frobenius map is defined.",
+      "quantifiers": "For each partition of each natural-number degree, the factor and the monomial are formed over the finite set of part sizes with positive multiplicity.",
+      "scope_and_credit": "The centralizer factor is the paper’s symmetric-group convention. TrureTuring uses the same one-based weights in polynomial coordinates for the refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero finite sum has the unique empty partition, giving the scalar a∅, while partitions with repeated parts use the same finite sum and centralizer formula.",
+      "clause": "frobenius-image",
+      "conclusion": "The degreewise output is the Frobenius characteristic appearing in the antecedent of the frozen KP necessity question.",
+      "definitions": "Each summand scales the power-sum monomial pρ by aρ divided by zρ. The weight-n polynomial is the degree-n component of the completed series.",
+      "dependencies": "The Frobenius map is linear by §2.2 on printed page 12. In Lean the sum uses Mathlib polynomials, with the denominator cast from the positive centralizer factor.",
+      "hypotheses": "The unit choice of H leaves the original class coefficients in each degree. The use of unscaled class sums gives the normalization ch(Cρ) = pρ/zρ from (2.15).",
+      "nonvacuity": "Each summand has weighted degree n by the partition condition. Finite degreewise sums give a well-defined completed series for arbitrary complex coefficient families.",
+      "quantifiers": "The map is defined for every family a and every degree n, and the inner sum runs over every partition ρ of n.",
+      "scope_and_credit": "The map comes from Sushkov’s equation (2.15). The specialization of (6.1) and its degreewise realization match the formulation used by the cited refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the empty partition has z∅ = 1 and p∅ = 1. Taking constantCoeff of frobenius a 0 therefore returns a∅.",
+      "clause": "constant-term-normalization",
+      "conclusion": "The normalization allows a family to enter the implication together with the KP residue hypothesis and is consistent with the claimed empty-product equality.",
+      "definitions": "The constant term of the full weighted series is the constant coefficient of its degree-zero component, since every variable has positive weight.",
+      "dependencies": "This check relies on the weight-zero part of the Frobenius map and Mathlib’s constantCoeff for multivariate polynomials.",
+      "hypotheses": "The implication assumes that the constant coefficient is one. The empty partition gives a∅ in degree zero, so this is exactly normalization of that coefficient.",
+      "nonvacuity": "The registered refutation uses a∅ = 1 in its coefficient family. Its Frobenius image 1 + t₁ satisfies the required normalization.",
+      "quantifiers": "The constant-term equality is required for each family a to which the universal necessity implication is applied.",
+      "scope_and_credit": "The frozen text expressly adds normalization to the specialized question. The pinned TrureTuring counterexample is already normalized, so it also witnesses failure of unrestricted necessity at these parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 0 the antidiagonal contains (0, 1) and (1, 0). The exponential has constant term one because its substituted series has zero constant term.",
+      "clause": "kp-bilinear-residue",
+      "conclusion": "With a degree-m input and a degree-n input, the z^d term of the scaled expression has time weight d and unscales to z^(d − m − n). The Laurent residue therefore sums coeff d over m + n = d + 1.",
+      "definitions": "Writing pⱼ = j tⱼ, the negative and positive Miwa shifts change pⱼ by −z⁻ʲ and +z⁻ʲ respectively. ScaledMiwa multiplies each image by zʲ, and timeExponential inserts the full formal exponential in tⱼ − sⱼ.",
+      "dependencies": "The frozen manuscript specifies the standard formal KP bilinear identity. Its two independent time sets, substituted PowerSeries.exp, Miwa evaluation and finite coefficient extraction use Mathlib.",
+      "hypotheses": "The series is completed by time weight with both sets of variables of weight j at index j − 1. Each degree-n Frobenius piece is homogeneous for this weight.",
+      "nonvacuity": "Every output weight has a finite antidiagonal, and each power-series coefficient is a polynomial. Upstream witness_kp verifies the zero identities in all weights for its explicit normalized family.",
+      "quantifiers": "The implication tests every output weight d in ℕ. The equalities are polynomial identities in the two independent sequences of times.",
+      "scope_and_credit": "Sushkov’s §6 item 1 asks for the KP property of ch[(6.1)] in u. The manuscript writes these variables as pⱼ = j tⱼ and follows TrureTuring’s weighted implementation of the bilinear identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-part product is one. The partitions (1) and (1,1) share the same scalar b₁, which is the repeated-part constraint used in the cited counterexample.",
+      "clause": "multiplicativity-necessity",
+      "conclusion": "The registered positive proposition asserts KP implies multiplicativity. The pinned result has type ¬ claim and the candidate applies it to derive ¬ wishpool_target_prop.",
+      "definitions": "The natural-number index j − 1 denotes the scalar for positive part size j. Mapping b over the multiset of parts and taking its product realizes the same factors for each occurrence.",
+      "dependencies": "The necessity implication composes the specialized Frobenius map, weighted bilinear residue and multiset product. The Solution.lean bridge invokes the fixed claim and result in the imported TrureTuring module.",
+      "hypotheses": "The antecedent consists of constant term one and all KP residue equalities. Equation (6.1) is specialized to the admissible unit weight and N = 1 throughout.",
+      "nonvacuity": "The cited family with Frobenius image 1 + t₁ meets the normalization and KP hypotheses. Its coefficients of (1) and (1,1) make the shared product representation impossible.",
+      "quantifiers": "For every family a satisfying both hypotheses, there must exist one sequence b that works simultaneously for every degree n and every partition of n.",
+      "scope_and_credit": "The necessity question is Sushkov’s §6 item 1 final sentence. The refutation for the normalized unit specialization belongs to the TrureTuring contributors at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c8cc06ed22f8e49798a5ee66da0e4b57aa135a76b6832c77f6d95639fea42a3",
+  "repository": "lean4human/L4H-20261209-151531-6F6D-SushkovKPMultiplicativityNecessity",
+  "reviewer_operation": "site-review-27EaEY-NoOAWdyTYZWo9Zi1hfaCmBb8x8w-GLS401FU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete specialized necessity implication in the frozen README against Target.lean and the original §6 item 1. Equation (6.1) at H ≡ 1 and N = 1 removes the Young–Jucys–Murphy product. The unscaled class sums in (2.15) give the displayed degreewise map using the factors from (1.8). All complex partition coefficients are bound, including degree zero. The constant term convention, two independent shifted time sequences, full formal exponential and all residue weights cover the stated antecedent. The conclusion quantifies one family of scalars for all partitions with repetitions and the empty product included. The fixed upstream claim has this normalization and implication direction, and its result refutes that claim. Sushkov’s three additional questions have separate locators on the same printed page.",
+  "source_digest": "b87f069dcbd700e94c122f2c4f431b8430c2240097317fd4f27c377440302498",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In Sushkov’s construction (6.1), fix the rational weight \\(H(x)\\equiv 1\\) and \\(N=1\\). For every integer partition \\(\\nu\\), including the empty partition, choose a complex coefficient \\(a_\\nu\\) of the class sum \\(C_\\nu\\) of permutations of cycle type \\(\\nu\\).",
+      "id": "specialization-and-coefficients",
+      "lean_fragment": "Matvey Sushkov, arXiv:2611.02795v1, §6, item 1 (p. 29), necessity clause.\nAt H ≡ 1 and N = 1, (6.1) has the original class-sum coefficients in every\ndegree. Equation (2.15) gives the Frobenius map used here. The weighted\nformulation follows TrureTuring's SushkovKPMultiplicativityRefutation.\n-/\n\nabbrev SushkovKP.Coefficients := (n : ℕ) → Nat.Partition n → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write \\(m_j(\\nu)\\) for the multiplicity of \\(j\\) in \\(\\nu\\) and \\(z_\\nu=\\prod_{j\\ge 1} j^{m_j(\\nu)}m_j(\\nu)!\\). Products over parts include repetitions.",
+      "id": "partition-monomial-and-centralizer",
+      "lean_fragment": "def SushkovKP.variableWeight (i : ℕ) : ℕ := i + 1\n\nnoncomputable def SushkovKP.partitionExponent {n : ℕ} (ρ : Nat.Partition n) :\n    Finsupp ℕ ℕ :=\n  (ρ.parts.map Nat.pred).toFinsupp\n\nnoncomputable def SushkovKP.zExponent (d : Finsupp ℕ ℕ) : ℕ :=\n  d.prod fun (i m : ℕ) => SushkovKP.variableWeight i ^ m * Nat.factorial m\n\nnoncomputable def SushkovKP.zPartition {n : ℕ} (ρ : Nat.Partition n) : ℕ :=\n  SushkovKP.zExponent (SushkovKP.partitionExponent ρ)\n\nnoncomputable def SushkovKP.powerSumMonomial {n : ℕ} (ρ : Nat.Partition n) :\n    SushkovKP.PowerSum :=\n  MvPolynomial.monomial (SushkovKP.partitionExponent ρ) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n\\tau(t)=\\sum_{n\\ge 0}\\sum_{\\nu\\vdash n}\\frac{a_\\nu}{z_\\nu}\\,p_\\nu,\\qquad\np_\\nu=\\prod_{r\\in\\nu}p_r,\\qquad p_j=j t_j.\n\\]",
+      "id": "frobenius-image",
+      "lean_fragment": "noncomputable def SushkovKP.frobenius (a : SushkovKP.Coefficients) (n : ℕ) :\n    SushkovKP.PowerSum :=\n  Finset.sum Finset.univ fun (ρ : Nat.Partition n) =>\n    (a n ρ / (SushkovKP.zPartition ρ : ℂ)) • SushkovKP.powerSumMonomial ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty product is one, so \\(\\tau(0)=1\\) means \\(a_\\varnothing=1\\).",
+      "id": "constant-term-normalization",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a : SushkovKP.Coefficients, MvPolynomial.constantCoeff (SushkovKP.frobenius a 0) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The KP condition is the vanishing in every output weight of the formal bilinear residue\n\\[\n[z^{-1}]\\ \\tau(t-[z^{-1}])\\tau(s+[z^{-1}])\n  \\exp\\!\\left(\\sum_{j\\ge 1}(t_j-s_j)z^j\\right)=0,\n\\qquad [z^{-1}]_j=\\frac{z^{-j}}{j}.\n\\]\nHere \\(t\\) and \\(s\\) are independent sequences of indeterminates. The coefficient notation outside the product extracts the coefficient of \\(z^{-1}\\). For weight \\(d\\) only pairs of input weights \\(m,n\\) with \\(m+n=d+1\\) contribute.",
+      "id": "kp-bilinear-residue",
+      "lean_fragment": "private noncomputable def sushkovKPTimeDifference : PowerSeries SushkovKP.Times :=\n  PowerSeries.mk fun\n    | 0 => 0\n    | i + 1 => MvPolynomial.X (Sum.inl i) - MvPolynomial.X (Sum.inr i)\n\nnoncomputable def SushkovKP.timeExponential : PowerSeries SushkovKP.Times :=\n  (PowerSeries.exp SushkovKP.Times).subst sushkovKPTimeDifference\n\n/-- The Miwa shift in p_j = j t_j, with the factor z^j included on p_j. -/\nnoncomputable def SushkovKP.scaledMiwa (side : ℕ → Sum ℕ ℕ) (ε : ℂ) :\n    SushkovKP.PowerSum →+* PowerSeries SushkovKP.Times :=\n  MvPolynomial.eval₂Hom (PowerSeries.C.comp MvPolynomial.C) fun (i : ℕ) =>\n    PowerSeries.C\n      (MvPolynomial.C (SushkovKP.variableWeight i : ℂ) * MvPolynomial.X (side i)) *\n      PowerSeries.X ^ SushkovKP.variableWeight i + PowerSeries.C (MvPolynomial.C ε)\n\n/-- In output weight d, only pairs of input weights with m + n = d + 1 contribute. -/\nnoncomputable def SushkovKP.residue (τ : ℕ → SushkovKP.PowerSum) (d : ℕ) :\n    SushkovKP.Times :=\n  Finset.sum (Finset.antidiagonal (d + 1)) fun (mn : ℕ × ℕ) =>\n    PowerSeries.coeff d\n      (SushkovKP.scaledMiwa Sum.inl (-1) (τ mn.1) *\n        SushkovKP.scaledMiwa Sum.inr 1 (τ mn.2) * SushkovKP.timeExponential)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If \\(\\tau(0)=1\\) and \\(\\tau\\) is a tau function of the Kadomtsev–Petviashvili (KP) hierarchy, must there exist a single family \\((b_j)_{j\\ge 1}\\) of complex numbers such that\n\\[\na_\\nu=\\prod_{r\\in\\nu} b_r\n\\qquad\\text{for every integer partition }\\nu?\n\\]",
+      "id": "multiplicativity-necessity",
+      "lean_fragment": "def SushkovKP.Multiplicative (a : SushkovKP.Coefficients) : Prop :=\n  ∃ b : ℕ → ℂ, ∀ (n : ℕ) (ρ : Nat.Partition n),\n    a n ρ = (ρ.parts.map fun (j : ℕ) => b (j - 1)).prod\n\n/-- The normalized KP necessity implication at H ≡ 1 and N = 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : SushkovKP.Coefficients, MvPolynomial.constantCoeff (SushkovKP.frobenius a 0) = 1 →\n    (∀ (d : ℕ), SushkovKP.residue (SushkovKP.frobenius a) d = 0) → SushkovKP.Multiplicative a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1ed55d5160b33c5b235ec04fcd8122a7ddbb4e81",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the normalized specialization of the KP necessity question over all complex partition coefficients. It computes the full KP residue as a finite sum in each output weight and asks for a common multiplicative representation.",
+      "credit": "Matvey Sushkov posed the necessity question in §6 item 1 of arXiv:2611.02795v1 and gave the sufficient multiplicative construction in (6.1)–(6.4). The TrureTuring contributors supply the weighted formulation and a fixed Lean refutation of the normalized unit case.",
+      "motivation": "At the unit rational weight, the Young–Jucys–Murphy factors leave the class-sum coefficients intact. A necessity theorem would then recover the entire coefficient family from one number per positive part size.",
+      "statement": "In Sushkov’s construction (6.1), fix the rational weight \\(H(x)\\equiv 1\\) and \\(N=1\\). For every integer partition \\(\\nu\\), including the empty partition, choose a complex coefficient \\(a_\\nu\\) of the class sum \\(C_\\nu\\) of permutations of cycle type \\(\\nu\\). At this choice of \\(H\\) and \\(N\\), the Frobenius image is the formal series\n\\[\n\\tau(t)=\\sum_{n\\ge 0}\\sum_{\\nu\\vdash n}\\frac{a_\\nu}{z_\\nu}\\,p_\\nu,\\qquad\np_\\nu=\\prod_{r\\in\\nu}p_r,\\qquad p_j=j t_j.\n\\]\nIf \\(\\tau(0)=1\\) and \\(\\tau\\) is a tau function of the Kadomtsev–Petviashvili (KP) hierarchy, must there exist a single family \\((b_j)_{j\\ge 1}\\) of complex numbers such that\n\\[\na_\\nu=\\prod_{r\\in\\nu} b_r\n\\qquad\\text{for every integer partition }\\nu?\n\\]",
+      "title": "Is multiplicativity necessary for a KP tau function at H ≡ 1, N = 1? (Sushkov, §6, item 1)"
+    },
+    "zh": {
+      "contribution": "冻结命题涵盖常值权重一、N 等于一以及常数项为一的情形。它按输出权重以有限和表达完整的 KP 双线性留数，并询问是否存在适用于全部整数分拆的同一族乘法因子。",
+      "credit": "Matvey Sushkov 在 arXiv:2611.02795v1 第 6 节第 1 项提出必要性问题，并在式 (6.1) 至 (6.4) 给出乘法系数的充分构造。TrureTuring 贡献者给出了该归一化特例的分权重表述和固定 Lean 否证。",
+      "motivation": "取常值有理权重一时，Young–Jucys–Murphy 因子的乘积为单位元，共轭类和系数得以保留。若必要性成立，便能用每个正部件大小的一个复数恢复整族系数。",
+      "statement": "在 Sushkov 的构造 (6.1) 中，固定有理权重 \\(H(x)\\equiv 1\\) 及参数 \\(N=1\\)。对每个整数分拆 \\(\\nu\\)（包括空分拆），任取复数 \\(a_\\nu\\) 作为共轭类和 \\(C_\\nu\\) 的系数，其中 \\(C_\\nu\\) 是循环型为 \\(\\nu\\) 的所有置换之和。在上述参数下，Frobenius 特征像为形式级数\n\\[\n\\tau(t)=\\sum_{n\\ge 0}\\sum_{\\nu\\vdash n}\\frac{a_\\nu}{z_\\nu}\\,p_\\nu,\\qquad\np_\\nu=\\prod_{r\\in\\nu}p_r,\\qquad p_j=j t_j.\n\\]\n假设 \\(\\tau(0)=1\\)，且 \\(\\tau\\) 是 Kadomtsev–Petviashvili（KP）层级的 \\(\\tau\\) 函数。是否必然存在同一族复数 \\((b_j)_{j\\ge 1}\\)，使得\n\\[\na_\\nu=\\prod_{r\\in\\nu} b_r\n\\]每个整数分拆 $\\nu$ 都满足该等式吗？",
+      "title": "在 H ≡ 1、N = 1 时，KP τ 函数是否要求系数具有乘法性？（Sushkov，第 6 节第 1 项）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-151531-6F6D-SushkovKPMultiplicativityNecessity",
+  "review_scope": {
+    "boundary_cases": "In degree zero the unique empty partition contributes its scalar because its centralizer and monomial are one. Repeated parts contribute every occurrence, and output weight zero tests both pairs on the antidiagonal of one.",
+    "correspondence": {
+      "conclusion": "Given the two hypotheses, one complex scalar per positive part size must recover the coefficients of every partition by multiplying it once per occurrence of that size.",
+      "correspondence": "The target binds every partition coefficient, normalizes a∅, and applies the two shifted Frobenius inputs to the full formal time exponential. The antidiagonal identity comes from clearing z^(−m−n) in the two homogeneous input weights.",
+      "definitions": "Equations (1.8) and (2.15) give the centralizer factor zν and ch(Cν) = pν/zν. At H ≡ 1, the Young–Jucys–Murphy factors in (6.1) are identities, so the complex family is encoded directly over partitions.",
+      "hypotheses": "The target fixes H ≡ 1 and N = 1, assumes degree-zero constant coefficient one, and assumes vanishing of the formal KP residue in every output time weight.",
+      "reviewer": "site-review-27EaEY-NoOAWdyTYZWo9Zi1hfaCmBb8x8w-GLS401FU",
+      "scope": "The frozen target covers the necessity clause at one admissible parameter choice with normalization. A counterexample within this range suffices to refute necessity for the general construction. The classification, Toda and matrix-ensemble questions have their own source coordinates.",
+      "source_statement": "Printed page 29, §6 item 1 final sentence of Sushkov’s arXiv:2611.02795v1 asks whether KP tau functions obtained from (6.1) require multiplicative class-sum coefficients."
+    },
+    "dependencies": "The frozen Target imports Mathlib and encodes the specialized formulas directly. The mathematical link to the group algebra uses the paper’s (6.1) and (2.15), and the KP link uses the formal identity displayed in the manuscript. The proposed solution imports the separately pinned TrureTuring refutation.",
+    "domains": "Complex coefficients are indexed by all Nat.Partition n for n in ℕ. Both time families have independent polynomial variables of weight j for j ≥ 1, and the Frobenius series is completed by weight.",
+    "nonvacuity": "The constant series one satisfies the two antecedents. The fixed TrureTuring result supplies a normalized KP witness with image 1 + t₁ whose partition coefficients fail multiplicativity.",
+    "preparer": "site-publication-1ed55d5160b33c5b235ec04fcd8122a7ddbb4e81",
+    "reviewer": "site-review-27EaEY-NoOAWdyTYZWo9Zi1hfaCmBb8x8w-GLS401FU",
+    "source_sha256": "b87f069dcbd700e94c122f2c4f431b8430c2240097317fd4f27c377440302498",
+    "target_digest": "5e0f48996bca758af9800338aea1bf021518eacaf48b7e32e77cb19d3de441d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matvey Sushkov"
+    ],
+    "locator": "arXiv:2611.02795v1, §6, item 1, necessity clause, printed p. 29. The construction is equation (6.1), p. 28, and its Frobenius map is equation (2.15), p. 12.",
+    "path": "README.md",
+    "prior_credit": "Sushkov derives the hypergeometric 2D Toda tau function for multiplicative coefficients in §6, equations (6.1)–(6.4), and asks about necessity in item 1. The TrureTuring contributors refute necessity in the normalized H ≡ 1, N = 1 case in SushkovKPMultiplicativityRefutation.result, using the Frobenius image 1 + t₁. This case suffices to refute the general necessity implication.",
+    "revision": "1ed55d5160b33c5b235ec04fcd8122a7ddbb4e81",
+    "sha256": "b87f069dcbd700e94c122f2c4f431b8430c2240097317fd4f27c377440302498"
+  },
+  "source_digest": "b87f069dcbd700e94c122f2c4f431b8430c2240097317fd4f27c377440302498",
+  "sources": {
+    "README.md": {
+      "sha256": "b87f069dcbd700e94c122f2c4f431b8430c2240097317fd4f27c377440302498"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nMatvey Sushkov, arXiv:2611.02795v1, §6, item 1 (p. 29), necessity clause.\nAt H ≡ 1 and N = 1, (6.1) has the original class-sum coefficients in every\ndegree. Equation (2.15) gives the Frobenius map used here. The weighted\nformulation follows TrureTuring's SushkovKPMultiplicativityRefutation.\n-/\n\nabbrev SushkovKP.Coefficients := (n : ℕ) → Nat.Partition n → ℂ\nabbrev SushkovKP.PowerSum := MvPolynomial ℕ ℂ\nabbrev SushkovKP.Times := MvPolynomial (Sum ℕ ℕ) ℂ\n\n/-- Index i denotes the variable of weight i + 1. -/\ndef SushkovKP.variableWeight (i : ℕ) : ℕ := i + 1\n\nnoncomputable def SushkovKP.partitionExponent {n : ℕ} (ρ : Nat.Partition n) :\n    Finsupp ℕ ℕ :=\n  (ρ.parts.map Nat.pred).toFinsupp\n\nnoncomputable def SushkovKP.zExponent (d : Finsupp ℕ ℕ) : ℕ :=\n  d.prod fun (i m : ℕ) => SushkovKP.variableWeight i ^ m * Nat.factorial m\n\nnoncomputable def SushkovKP.zPartition {n : ℕ} (ρ : Nat.Partition n) : ℕ :=\n  SushkovKP.zExponent (SushkovKP.partitionExponent ρ)\n\nnoncomputable def SushkovKP.powerSumMonomial {n : ℕ} (ρ : Nat.Partition n) :\n    SushkovKP.PowerSum :=\n  MvPolynomial.monomial (SushkovKP.partitionExponent ρ) 1\n\n/-- The weight-n component of the Frobenius image of the class-sum family. -/\nnoncomputable def SushkovKP.frobenius (a : SushkovKP.Coefficients) (n : ℕ) :\n    SushkovKP.PowerSum :=\n  Finset.sum Finset.univ fun (ρ : Nat.Partition n) =>\n    (a n ρ / (SushkovKP.zPartition ρ : ℂ)) • SushkovKP.powerSumMonomial ρ\n\nprivate noncomputable def sushkovKPTimeDifference : PowerSeries SushkovKP.Times :=\n  PowerSeries.mk fun\n    | 0 => 0\n    | i + 1 => MvPolynomial.X (Sum.inl i) - MvPolynomial.X (Sum.inr i)\n\nnoncomputable def SushkovKP.timeExponential : PowerSeries SushkovKP.Times :=\n  (PowerSeries.exp SushkovKP.Times).subst sushkovKPTimeDifference\n\n/-- The Miwa shift in p_j = j t_j, with the factor z^j included on p_j. -/\nnoncomputable def SushkovKP.scaledMiwa (side : ℕ → Sum ℕ ℕ) (ε : ℂ) :\n    SushkovKP.PowerSum →+* PowerSeries SushkovKP.Times :=\n  MvPolynomial.eval₂Hom (PowerSeries.C.comp MvPolynomial.C) fun (i : ℕ) =>\n    PowerSeries.C\n      (MvPolynomial.C (SushkovKP.variableWeight i : ℂ) * MvPolynomial.X (side i)) *\n      PowerSeries.X ^ SushkovKP.variableWeight i + PowerSeries.C (MvPolynomial.C ε)\n\n/-- In output weight d, only pairs of input weights with m + n = d + 1 contribute. -/\nnoncomputable def SushkovKP.residue (τ : ℕ → SushkovKP.PowerSum) (d : ℕ) :\n    SushkovKP.Times :=\n  Finset.sum (Finset.antidiagonal (d + 1)) fun (mn : ℕ × ℕ) =>\n    PowerSeries.coeff d\n      (SushkovKP.scaledMiwa Sum.inl (-1) (τ mn.1) *\n        SushkovKP.scaledMiwa Sum.inr 1 (τ mn.2) * SushkovKP.timeExponential)\n\n/-- One scalar per positive part size, with repeated parts included in the product. -/\ndef SushkovKP.Multiplicative (a : SushkovKP.Coefficients) : Prop :=\n  ∃ b : ℕ → ℂ, ∀ (n : ℕ) (ρ : Nat.Partition n),\n    a n ρ = (ρ.parts.map fun (j : ℕ) => b (j - 1)).prod\n\n/-- The normalized KP necessity implication at H ≡ 1 and N = 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a : SushkovKP.Coefficients, MvPolynomial.constantCoeff (SushkovKP.frobenius a 0) = 1 →\n    (∀ (d : ℕ), SushkovKP.residue (SushkovKP.frobenius a) d = 0) → SushkovKP.Multiplicative a\n",
+    "state": "preparing",
+    "target_digest": "5e0f48996bca758af9800338aea1bf021518eacaf48b7e32e77cb19d3de441d9"
+  },
+  "target_id": "proposition"
+}
