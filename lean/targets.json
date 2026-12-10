@@ -24,6 +24,30 @@
           "value": "若必要性成立，只需为每种部件大小指定一个复数，即可恢复全部共轭类和系数。取常值权重一时，Jucys–Murphy 乘积在每个次数均为单位元，因此可以直接考察 KP 方程对 Frobenius 特征像中系数的限制。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is included. Its unique partition has centralizer factor and power-sum monomial one. Repeated parts give repeated factors, and the residue includes ordered pairs with a zero input weight.",
+        "correspondence": {
+          "conclusion": "A single complex scalar per positive part size must give every partition coefficient as the product over its parts, including repeats and the empty product.",
+          "correspondence": "The unit Young–Jucys–Murphy factor makes the direct Frobenius sum valid for every degree. Clearing z^(m+n) moves the Laurent coefficient to the natural antidiagonal in each output weight. The manuscript’s implication agrees with wishpool_target_prop.",
+          "definitions": "Equation (6.1) becomes an unscaled class-sum expansion, (2.15) maps C_ν to p_ν/z_ν, and (1.8) gives z_ν. Lean uses weighted power-sum components and separate time variables for the two Miwa shifts.",
+          "hypotheses": "Every complex coefficient family on all partitions is considered. Its degree-zero constant coefficient must be one and the KP bilinear residue must vanish for every natural output weight.",
+          "reviewer": "site-review-oGu59FodrsgFJ6gNX8pX7YhY2v-8yEpmG9zdttkV4es",
+          "scope": "The registered statement is the normalized unit-weight specialization of the necessity clause of item 1. Its negation provides a counterexample to the broader necessity implication. The paper’s classification prompt and items 2 and 3 are independent.",
+          "source_statement": "Sushkov §6 item 1, p. 29 asks which coefficients give a KP tau function, records sufficiency of multiplicativity, and asks whether multiplicativity is necessary. The manuscript fixes the admissible parameters H ≡ 1 and N = 1 and normalizes the constant term."
+        },
+        "dependencies": "Equations (6.1), (2.15), and (1.8) supply the source construction and coordinates. The formal bilinear identity supplies the KP criterion. The Lean target uses Mathlib polynomial, power-series, partition, and natural antidiagonal operations.",
+        "domains": "The family is indexed by integer partitions of every natural n and takes complex values. Times form two independent sequences with weights j ≥ 1. Lean uses natural indices j − 1 for positive part sizes and time indices.",
+        "evidence": {
+          "audit_sha256": "fb601f41dafb80d73eefe094fe4c37eee2f43b94ccc13ba3ae9e766b37235fa9",
+          "owner_pull_request": 2,
+          "proposal_sha256": "c9c69bd3f56b98cf55d73d1d878370182542cf3c3c0ada92c63a329f7729b88a"
+        },
+        "nonvacuity": "The coefficient family supported on the empty partition with value one yields τ = 1. This has constant term one and satisfies the formal KP residue condition because its shifted factors are constant and the exponential has nonnegative z-powers.",
+        "preparer": "site-publication-559f79f75ad3c3d1524fd937e47d6eb222c35015",
+        "reviewer": "site-review-oGu59FodrsgFJ6gNX8pX7YhY2v-8yEpmG9zdttkV4es",
+        "source_sha256": "74c353ed07bddd90fe8105bcdf14fdb8e80024b9ae0bb57f77b7b630f9a36df1",
+        "target_digest": "dd74a953da7cf5d1f7744b4112efcbfb64a02d8f6f31af657c9c4f1aa627fa5d"
+      },
       "source": {
         "authors": [
           "Matvey Sushkov"
@@ -34,7 +58,7 @@
         "revision": "559f79f75ad3c3d1524fd937e47d6eb222c35015",
         "sha256": "74c353ed07bddd90fe8105bcdf14fdb8e80024b9ae0bb57f77b7b630f9a36df1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd74a953da7cf5d1f7744b4112efcbfb64a02d8f6f31af657c9c4f1aa627fa5d"
     }
   }
