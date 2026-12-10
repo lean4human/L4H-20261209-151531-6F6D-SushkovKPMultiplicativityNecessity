@@ -45,7 +45,7 @@ Location: arXiv:2611.02795v1, §6, item 1, necessity clause, printed p. 29. The 
 
 Sushkov derives the hypergeometric 2D Toda tau function for multiplicative coefficients in §6, equations (6.1)–(6.4), and asks about necessity in item 1. The TrureTuring contributors refute necessity in the normalized H ≡ 1, N = 1 case in SushkovKPMultiplicativityRefutation.result, using the Frobenius image 1 + t₁. This case suffices to refute the general necessity implication.
 
-Previous manuscript commit: `5fcfca75bd75f32497c90299f36d3d905b420d4a`
+Previous manuscript commit: `1ed55d5160b33c5b235ec04fcd8122a7ddbb4e81`
 
 ## 中文题面
 

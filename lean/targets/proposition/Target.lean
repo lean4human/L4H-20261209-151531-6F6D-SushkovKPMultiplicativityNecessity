@@ -53,7 +53,7 @@ noncomputable def SushkovKP.scaledMiwa (side : ℕ → Sum ℕ ℕ) (ε : ℂ) :
 /-- In output weight d, only pairs of input weights with m + n = d + 1 contribute. -/
 noncomputable def SushkovKP.residue (τ : ℕ → SushkovKP.PowerSum) (d : ℕ) :
     SushkovKP.Times :=
-  Finset.sum (Finset.antidiagonal (d + 1)) fun (mn : ℕ × ℕ) =>
+  Finset.sum (Finset.HasAntidiagonal.antidiagonal (d + 1)) fun (mn : ℕ × ℕ) =>
     PowerSeries.coeff d
       (SushkovKP.scaledMiwa Sum.inl (-1) (τ mn.1) *
         SushkovKP.scaledMiwa Sum.inr 1 (τ mn.2) * SushkovKP.timeExponential)
