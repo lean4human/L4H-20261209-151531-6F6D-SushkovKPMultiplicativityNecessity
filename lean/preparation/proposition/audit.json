@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In degree zero the product over the Young–Jucys–Murphy factors is empty and is the identity of the degree-zero group algebra.",
+      "clause": "unit-weight-specialization",
+      "conclusion": "The degree-n central element reduces to the class-sum expansion with the original coefficients. The Lean Frobenius map can therefore take that family directly.",
+      "definitions": "In Sushkov’s equation (6.1), the degree-n central element is a Young–Jucys–Murphy product times the class-sum expansion.",
+      "dependencies": "Equation (6.1) on printed p. 28 supplies the product, and equation (2.15) on p. 12 identifies its surviving class-sum coordinates.",
+      "hypotheses": "The weight is the constant rational function one. Evaluating it at J_i/N gives the identity of the degree-n group algebra for each i.",
+      "nonvacuity": "The constant weight one is a rational function with a defined value at every argument, and the positive integer N = 1 is admissible.",
+      "quantifiers": "Fix the rational function H identically equal to one and the parameter N equal to one, in every degree n ≥ 0.",
+      "scope_and_credit": "Sushkov poses the general necessity question in §6 item 1. The target records the stated unit-weight specialization used by the later TrureTuring refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero supplies the empty partition and its coefficient. Distinct partitions of a positive degree retain distinct coordinates.",
+      "clause": "all-complex-class-sum-coefficients",
+      "conclusion": "The dependent Lean type assigns a coefficient to each partition in its own degree, so the same family is used throughout the implication.",
+      "definitions": "A partition of n specifies a conjugacy class in S_n. Its unscaled class sum is the sum of permutations with that cycle type.",
+      "dependencies": "The class-sum conventions are given on pp. 3 and 11–12, and §6 item 1 explicitly admits coefficients of the central element beyond the multiplicative ansatz.",
+      "hypotheses": "The class-sum coordinates range over complex numbers. The KP condition and the constant-term normalization are the premises imposed on the resulting series.",
+      "nonvacuity": "The coefficient type admits the family supported on the empty partition with value one, whose Frobenius image is the constant series one.",
+      "quantifiers": "Every coefficient family is quantified in the target, with one independent complex value for every natural degree and every partition of that degree.",
+      "scope_and_credit": "Sushkov supplies the class-sum construction and the question. Lean indexes its specialized input directly by the matching partition type over the complex numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent part has m_j = 0 and contributes one. The empty partition has empty support and its centralizer factor equals one.",
+      "clause": "centralizer-factor",
+      "conclusion": "The product of j raised to m_j times the factorial of m_j equals the centralizer factor z_ν of equation (1.8).",
+      "definitions": "Mapping each positive part j to its predecessor implements the index of weight j. The finitely supported exponent records the multiplicities.",
+      "dependencies": "Equation (1.8) on printed p. 3 gives the centralizer size. The Lean multiset and finitely supported function encode its finite multiplicities.",
+      "hypotheses": "Parts of a natural-number partition are positive, so predecessor identifies their sizes without collisions on the set of allowed parts.",
+      "nonvacuity": "All factors for present part sizes are positive integers. Their product remains nonzero after casting to ℂ for the Frobenius coefficient.",
+      "quantifiers": "For each partition and every positive size j, m_j counts all occurrences of j, and the product may be taken over the finite support of these counts.",
+      "scope_and_credit": "This is Sushkov’s centralizer convention for the class-sum formula, with positive part sizes represented by natural indices starting at zero in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the unique term is the empty-partition coefficient times the constant monomial. Each other degree is a finite sum.",
+      "clause": "frobenius-image",
+      "conclusion": "The degreewise Lean sum has coefficient a_ν/z_ν in front of p_ν. The time convention p_j = j t_j is implemented at substitution by scaledMiwa.",
+      "definitions": "Equation (2.15) sends the unscaled class sum C_ν to p_ν/z_ν. The monomial p_ν uses one power-sum factor for each part occurrence.",
+      "dependencies": "Sushkov’s equation (2.15) on printed p. 12 gives the coefficient map, and equation (1.8) on p. 3 gives its denominator.",
+      "hypotheses": "The group-algebra factor is the identity at H ≡ 1 and N = 1, and the input class-sum coefficients are the prescribed complex family.",
+      "nonvacuity": "Every input coefficient is well defined in the Frobenius polynomial because each denominator z_ν is a positive integer.",
+      "quantifiers": "For every weight n ≥ 0, sum over every partition of n and retain the resulting homogeneous polynomial as the weight-n component.",
+      "scope_and_credit": "The class-sum characteristic map is the source-paper convention. The completed sequence of weight components and scaled time coordinates express it in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization includes the empty partition. The product demanded in the conclusion on that partition also equals one.",
+      "clause": "normalization",
+      "conclusion": "The normalized statement requires exactly a_∅ = 1, matching the constant-term condition in the frozen statement and assumptions.",
+      "definitions": "At zero times every positive-degree monomial vanishes, while p_∅ and z_∅ both equal one. Thus τ(0) equals a_∅.",
+      "dependencies": "Degree zero in equations (6.1) and (2.15) uses the empty product and the degree-zero characteristic map. The projection is MvPolynomial.constantCoeff.",
+      "hypotheses": "The first premise of the frozen target sets the constant coefficient of the degree-zero Frobenius polynomial equal to one.",
+      "nonvacuity": "The family supported on the empty partition with coefficient one satisfies the normalization and gives the constant KP tau function one.",
+      "quantifiers": "For each chosen coefficient family, take the constant coefficient of the Frobenius component at the unique degree zero.",
+      "scope_and_credit": "The constant-one premise is part of this specialization. A counterexample under the premise also belongs to Sushkov’s broader family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 0 the ordered pairs are (0,1) and (1,0). For any d the pairs with a zero input weight remain in the finite antidiagonal.",
+      "clause": "kp-bilinear-residue",
+      "conclusion": "Multiplying those shifted components by z^(m+n) clears their negative powers. Extracting z⁻¹ in output weight d becomes the coefficient of z^d with m+n=d+1.",
+      "definitions": "The negative and positive Miwa shifts send p_j to j t_j − z⁻ʲ and j s_j + z⁻ʲ respectively. The exponential uses the differences t_j − s_j.",
+      "dependencies": "Sum.inl and Sum.inr represent the two sets of indeterminates. The degreewise sum uses PowerSeries.coeff and the additive natural-number antidiagonal.",
+      "hypotheses": "The Frobenius series is completed by positive weights. In each summand its two homogeneous components have natural weights m and n.",
+      "nonvacuity": "For the constant series one, the two shifted factors stay constant and the exponential has only nonnegative powers of z. Its z⁻¹ coefficient vanishes.",
+      "quantifiers": "The target requires the residue polynomial to vanish for every natural output weight d. Each factor uses its own independent sequence of times.",
+      "scope_and_credit": "The paper asks about the KP hierarchy in its first set of variables. The standard formal bilinear identity specifies that condition for the specialized Lean model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty partition the product is one. For a repeated positive part such as (j,j), the product uses the same scalar twice.",
+      "clause": "multiplicativity-necessity-implication",
+      "conclusion": "The target asserts that these premises imply the existence of the common part-size family with a_ν equal to its product over the parts of ν.",
+      "definitions": "The natural index j − 1 in b corresponds to the scalar for positive part size j. Multiset mapping and product count repeated parts.",
+      "dependencies": "The implication uses the class-sum Frobenius map in (2.15), the specialization of (6.1), and the weighted KP residue in the frozen assumptions.",
+      "hypotheses": "The premises are constant term one and zero KP residue at every output weight. The rational weight H and the parameter N are fixed at one.",
+      "nonvacuity": "The constant tau function one meets both premises and is multiplicative with all positive-size scalars zero. The premises admit actual coefficient families.",
+      "quantifiers": "For every complex coefficient family satisfying both premises, one family of scalars must work simultaneously for every n and every partition of n.",
+      "scope_and_credit": "Sushkov §6 item 1 separates sufficiency from the necessity question. TrureTuring’s result supplies a later negation of this exact specialized implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9c69bd3f56b98cf55d73d1d878370182542cf3c3c0ada92c63a329f7729b88a",
+  "repository": "lean4human/L4H-20261209-151531-6F6D-SushkovKPMultiplicativityNecessity",
+  "reviewer_operation": "site-review-oGu59FodrsgFJ6gNX8pX7YhY2v-8yEpmG9zdttkV4es",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the explicit specialization, complex class-sum family, centralizer factor, Frobenius series, degree-zero normalization, all-weight KP condition, and universal necessity implication. The cited manuscript and target excerpts fix each clause verbatim. Sushkov’s original contribution includes the question and the multiplicative sufficient construction. The separate full classification and items 2 and 3 lie outside the explicit frozen scope. The later TrureTuring refutation has its own attribution.",
+  "source_digest": "74c353ed07bddd90fe8105bcdf14fdb8e80024b9ae0bb57f77b7b630f9a36df1",
+  "target_id": "proposition"
+}
